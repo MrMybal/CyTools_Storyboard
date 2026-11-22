@@ -122,7 +122,7 @@ def ensure_server(engine, server, reporter):
                 STATE.update(url='', key=None)
                 raise WorkerError('MissingRuntime', f'No ComfyUI answers at {url}: {exc}', recoverable=True) from None
         return
-    key = ('private', engine['comfy'], engine['models'])
+    key = ('private', engine['comfy'], engine['models'], json.dumps(engine.get('sharedModels', {}), sort_keys=True))
     process = STATE['process']
     if STATE['key'] == key and process is not None and process.poll() is None:
         return
@@ -141,6 +141,12 @@ def ensure_server(engine, server, reporter):
                       '  diffusion_models: diffusion_models\n  text_encoders: text_encoders\n  vae: vae\n  loras: loras\n'
                       '  model_patches: model_patches\n',
                       encoding='utf-8')
+    if engine.get('sharedModels'):
+        with config.open('a', encoding='utf-8') as target:
+            target.write('cytools_shared:\n')
+            for category, paths in engine['sharedModels'].items():
+                if category in ('diffusion_models', 'text_encoders', 'vae', 'loras', 'model_patches', 'controlnet'):
+                    target.write(f'  {category}: {json.dumps(chr(10).join(dict.fromkeys(paths)))}\n')
     port = free_port()
     command = [sys.executable, 'main.py', '--listen', '127.0.0.1', '--port', str(port), '--disable-auto-launch',
                '--disable-all-custom-nodes', '--disable-api-nodes', '--extra-model-paths-config', str(config),

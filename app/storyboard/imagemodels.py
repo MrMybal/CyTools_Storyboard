@@ -84,12 +84,30 @@ def write_state(model_id, _essential=True, **fields):
     return value
 
 
+def shared_weight(model, item):
+    path = directory(model)/item['path']
+    if path.is_file() and (item.get('presenceOnly') or path.stat().st_size == item['size']):
+        return None
+    from shared_models import assets
+    return assets.shared_file(item.get('sha256'), filename=path.name)
+
+
+def shared_paths(model):
+    result = {}
+    for item in model['files']:
+        path = shared_weight(model, item)
+        if path:
+            category = item['path'].split('/')[0]
+            result.setdefault(category, []).append(str(path.parent))
+    return result
+
+
 def missing_files(model, hash_check=False):
     """Files absent or of the wrong size (or wrong hash when hash_check)."""
     root = directory(model)
     problems = []
     for entry in model['files']:
-        path = root / entry['path']
+        path = shared_weight(model, entry) or root / entry['path']
         if not path.is_file():
             problems.append({'path': entry['path'], 'reason': 'missing'})
             continue

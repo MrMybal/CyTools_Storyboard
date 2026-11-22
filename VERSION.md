@@ -1,5 +1,10 @@
 # CyTools Storyboard — version notes
 
+## 0.2.6
+
+Register detected local models with CyModelHub on startup and reuse verified shared paths.
+
+
 [Français](VERSION.fr.md) · [README](README.md)
 
 ## Published application

@@ -345,6 +345,8 @@ def create_runtime(data_dir, **options):
     imageops.register(runtime, _open)
     from cytools_core.communication import register_operations as register_communication
     register_communication(runtime)
+    from shared_models import assets, detect_local_models
+    assets.attach(runtime, detect_local_models, APP.parent)
     return runtime
 
 

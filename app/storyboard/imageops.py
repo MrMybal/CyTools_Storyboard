@@ -143,9 +143,11 @@ def register(runtime, open_project):
             context.progress(min(99.0, 100.0 * done / max(size, 1)), currentStep='Downloading', currentFile=name,
                              statusMessage=f'{done / 1e9:.2f} / {size / 1e9:.2f} GB')
         context.progress(0, currentStep='Checking files')
+        from cytools_core.model_assets import refresh
         result = imagemodels.install(parameters['model'], accept_license=bool(parameters.get('accept_license')),
                                      repair=bool(parameters.get('repair')), cancellation=context.cancellation,
                                      progress=progress, log=lambda m: context.log(m))
+        refresh(context)
         context.progress(100, currentStep='Installed')
         return result
 

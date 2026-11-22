@@ -229,6 +229,7 @@ class ImageEngine:
             payload = {'model': entry, 'jobs': jobs, 'cancelFile': str(cancel_file), 'server': server,
                        'referenceFolder': graphs.REFERENCE_FOLDER,
                        'engine': {'comfy': str(engines.source_path('ComfyUI')), 'models': str(imagemodels.directory(model)),
+                                  'sharedModels': imagemodels.shared_paths(model),
                                   'data': str(DATA / 'imageengine'), 'log': str(LOGS / 'image-comfyui.log')}}
             try:
                 answer = host.run_job(context, 'generate', payload, progress_offset=100.0 * done / len(requests),
