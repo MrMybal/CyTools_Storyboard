@@ -107,16 +107,8 @@ def local_release():
 
 
 def check_tool():
-    repo = repository(settings()['tool_repository'])
-    release = fetch_json(f'https://api.github.com/repos/{repo}/releases/latest')
-    local = local_release().get('version', '0.0.0')
-    state = {'repository': repo, 'version': release['tag_name'], 'installed': local, 'url': release['html_url'],
-             'assets': [{'name': a['name'], 'url': a['browser_download_url'], 'size': a['size']}
-                        for a in release.get('assets', [])],
-             'update_available': release['tag_name'].lstrip('v') != local.lstrip('v'),
-             'checkedAt': time.strftime('%Y-%m-%dT%H:%M:%S')}
-    write_json(SETTINGS / 'tool-update.json', state)
-    return state
+    from cyinstaller_bridge import application_check
+    return application_check()
 
 
 def safe_extract(archive, destination):
@@ -151,79 +143,14 @@ def verify_staged_app(candidate):
 
 
 def fetch_tool(progress=lambda done, total: None, cancelled=lambda: False):
-    import hashlib
-    state = check_tool()
-    if not state['update_available']:
-        return {'staged': False, 'message': 'The application is up to date.'}
-    assets = {a['name']: a for a in state['assets']}
-    name = 'cytools-app.zip'
-    if name not in assets or name + '.sha256' not in assets:
-        raise RuntimeError('The release must provide cytools-app.zip and cytools-app.zip.sha256 (see app/UPDATES.md).')
-    prefix = f'https://github.com/{state["repository"]}/releases/download/'
-    for asset in (assets[name], assets[name + '.sha256']):
-        if not asset['url'].startswith(prefix):
-            raise ValueError('Unexpected asset URL.')
-    with urllib.request.urlopen(urllib.request.Request(assets[name + '.sha256']['url'],
-                                                       headers={'User-Agent': USER_AGENT}), timeout=30) as response:
-        digest = response.read(1024).decode('ascii').split()[0].lower()
-    if not re.fullmatch('[a-f0-9]{64}', digest):
-        raise ValueError('Invalid release checksum.')
-    stage = UPDATES / 'tool' / digest
-    stage.mkdir(parents=True, exist_ok=True)
-    archive = stage / name
-    hasher, done = hashlib.sha256(), 0
-    with urllib.request.urlopen(urllib.request.Request(assets[name]['url'], headers={'User-Agent': USER_AGENT}),
-                                timeout=60) as response, open(archive, 'wb') as handle:
-        while True:
-            if cancelled():
-                raise RuntimeError('Cancelled.')
-            block = response.read(1024 * 1024)
-            if not block:
-                break
-            handle.write(block)
-            hasher.update(block)
-            done += len(block)
-            progress(done, assets[name]['size'])
-    if hasher.hexdigest() != digest:
-        archive.unlink(missing_ok=True)
-        raise ValueError('The downloaded archive does not match its published SHA-256.')
-    safe_extract(archive, stage / 'unpacked')
-    candidate = stage / 'unpacked' / 'app'
-    verify_staged_app(candidate)
-    write_json(SETTINGS / 'tool-pending.json', {'app': str(candidate.relative_to(ROOT)), 'version': state['version']})
-    return {'staged': True, 'message': f'Version {state["version"]} verified; it will be activated at the next start.'}
+    from cyinstaller_bridge import command
+    return command("update", "--download-only")
 
 
 def apply_pending():
-    """Called by runtime/bootstrap.py before the application is imported."""
-    pending = read_json(SETTINGS / 'tool-pending.json')
-    if not pending:
-        return False
-    ensure_idle()
-    source = (ROOT / pending['app']).resolve()
-    if not source.is_relative_to(UPDATES.resolve()) or not (source / 'CyTool.json').is_file():
-        raise ValueError('Invalid staged application.')
-    verify_staged_app(source)
-    backup = UPDATES / 'tool' / ('previous-' + str(time.time_ns()))
-    backup.parent.mkdir(parents=True, exist_ok=True)
-    import os
-    if Path.cwd().resolve().is_relative_to(APP.resolve()):
-        os.chdir(ROOT)  # Windows cannot rename the current directory of a process
-    APP.rename(backup)
-    try:
-        source.rename(APP)
-    except Exception:
-        backup.rename(APP)
-        raise
-    write_json(SETTINGS / 'tool-previous.json', {'app': str(backup.relative_to(ROOT)),
-                                                 'version': read_json(backup / 'release.json').get('version', '')})
-    (SETTINGS / 'tool-pending.json').unlink(missing_ok=True)
-    return True
+    return None
 
 
 def rollback_tool():
-    previous = read_json(SETTINGS / 'tool-previous.json')
-    if not previous:
-        raise RuntimeError('No previous application to restore.')
-    write_json(SETTINGS / 'tool-pending.json', previous)
-    return {'message': 'The previous version will be restored at the next start.'}
+    from cyinstaller_bridge import command
+    return command("rollback")

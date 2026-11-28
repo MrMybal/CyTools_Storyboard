@@ -1,0 +1,11 @@
+{
+  "generate_images": {
+    "hostOnly": [
+      "project",
+      "options",
+      "references",
+      "keep",
+      "save_options"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 # Base environment of the application (runtime/python): CyToolsCore, Dear ImGui interface, CLI, MCP,
 # 3D staging (moderngl, trimesh), control videos and animatics (imageio-ffmpeg).
 # then this file:
-cytools-core==0.14.1 ; sys_platform == "win32"
-cytools-core==0.14.1 ; sys_platform != "win32"
+cytools-core==0.14.2 ; sys_platform == "win32"
+cytools-core==0.14.2 ; sys_platform != "win32"
 imgui-bundle==1.92.900
 imageio
 moderngl==5.12.0

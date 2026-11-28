@@ -5,8 +5,14 @@ description: Find a failed installation or operation and preserve useful results
 section: Guide
 order: 70
 parent: overview
-revision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+revision: c8f11d9a03ca09f5
 ---
+
+## A panel has the wrong duration in the animatic {#first-check}
+
+Check its duration, sequence position and the storyboard frame rate. Export the animatic again after saving and play the affected transition.
 
 ## A model or engine is unavailable {#installation}
 

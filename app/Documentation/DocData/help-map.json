@@ -605,6 +605,7 @@
     },
     "troubleshooting": {
       "headings": [
+        "first-check",
         "installation",
         "jobs",
         "outputs"

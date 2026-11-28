@@ -5,8 +5,14 @@ description: Identifiez un échec d’installation ou de traitement et conservez
 section: Guide
 order: 70
 parent: overview
-sourceRevision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+sourceRevision: c8f11d9a03ca09f5
 ---
+
+## Un panel dure trop ou trop peu dans l’animatique {#first-check}
+
+Vérifiez sa durée, sa place dans la séquence et la cadence du storyboard. Enregistrez, exportez à nouveau et relisez la transition concernée.
 
 ## Un modèle ou un moteur est indisponible {#installation}
 
