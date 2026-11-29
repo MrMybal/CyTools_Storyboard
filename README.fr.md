@@ -1,9 +1,4 @@
 <table width="100%">
-
-## Releases CyInstaller
-
-Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_Storyboard/releases/latest) pour le setup Windows et les paquets Linux. Utilisez le ZIP portable complet pour déplacer le Tool. Ouvrez Mises à jour pour démarrer le moteur CyInstaller de cette copie. Le mode GitHub vérifie les fichiers en HTTPS avec SHA-256. Sauvegardez data avant de migrer vers une nouvelle copie gérée.
-
   <tr>
     <td width="300" align="left" valign="top">
       <a href="https://mrmybal.github.io/CyTools_Storyboard/?lang=fr">Site web</a><br>
@@ -17,18 +12,26 @@ Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_Storyboard/re
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version de l’application</sub><br><a href="VERSION.fr.md"><strong>0.2.5</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
-      <p><a href="https://github.com/MrMybal/CyTools_Storyboard/releases/download/v0.2.5/CyTools_Storyboard-0.2.5-windows-x64.zip"><strong>Télécharger</strong></a><br><sub>Windows x64 · portable</sub></p>
+      <p><sub>Version de l’application</sub><br><a href="https://github.com/MrMybal/CyTools_Storyboard/releases/latest"><strong>0.2.7</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
+      <p><a href="https://github.com/MrMybal/CyTools_Storyboard/releases/latest"><strong>Télécharger</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
     </td>
   </tr>
 </table>
 
 <h1 align="center">CyTools Storyboard</h1>
 
+## Releases CyInstaller
+
+Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_Storyboard/releases/latest) pour le setup Windows et les paquets Linux. Utilisez le ZIP portable complet pour déplacer le Tool. Ouvrez Mises à jour pour démarrer le moteur CyInstaller de cette copie. Le mode GitHub vérifie les fichiers en HTTPS avec SHA-256. Sauvegardez data avant de migrer vers une nouvelle copie gérée.
+
+Le setup Windows et le fichier Linux `.run` proposent un dossier nommé `CyTools_Storyboard`. En installation personnelle, le chemin proposé est `%LOCALAPPDATA%\Programs\CyTools_Storyboard` sous Windows et `~/.local/opt/CyTools_Storyboard` sous Linux. L’assistant permet de choisir un autre dossier disponible et accessible en écriture. Le paquet `.deb` utilise les chemins gérés par APT et stocke les données de travail dans le dossier XDG de l’utilisateur.
+
+Si une ancienne installation occupe le dossier voulu ou si vous souhaitez déplacer une installation gérée, fermez l’application et sauvegardez vos données et réglages hors du dossier du programme. Utilisez le désinstalleur de cette installation en conservant les données, puis lancez le setup dans un dossier disponible et restaurez la sauvegarde. Conservez le dossier `_cyinstall/` avec sa copie portable quand vous la déplacez.
+
 
 Organisez les cases dans le temps, préparez la caméra et mettez en scène en 3D. Retrouvez références et dialogues dans les images, animatiques et workflows compatibles. Pour les réalisateurs, les storyboarders et les créateurs qui préparent un film ou une séquence générée.
 
-> **EXPÉRIMENTAL · 0.2.5**
+> **EXPÉRIMENTAL · 0.2.7**
 >
 > Version Windows publiée pour évaluation ; certains parcours des moteurs restent à valider. Consultez les [notes de version et limites connues](VERSION.fr.md).
 
@@ -77,7 +80,7 @@ Importez des références ou préparez les images avec un workflow Qwen-Image co
 
 La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
 
-1. [Téléchargez CyTools Storyboard 0.2.5](https://github.com/MrMybal/CyTools_Storyboard/releases/download/v0.2.5/CyTools_Storyboard-0.2.5-windows-x64.zip).
+1. [Téléchargez CyTools Storyboard 0.2.7](https://github.com/MrMybal/CyTools_Storyboard/releases/download/v0.2.7/CyTools_Storyboard-0.2.7-win-x64-portable.zip).
 2. Extrayez le ZIP complet dans un dossier accessible en écriture. Gardez `app/` et `runtime/` à côté du lanceur.
 3. Lancez **CyTools_Storyboard.exe**. Utilisez l’espace d’installation/modèles pour les composants nécessaires ; consultez leurs licences et conditions d’accès avant le téléchargement.
 
