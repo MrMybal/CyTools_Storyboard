@@ -12,7 +12,7 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version de l’application</sub><br><a href="https://github.com/MrMybal/CyTools_Storyboard/releases/latest"><strong>0.2.7</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
+      <p><sub>Version de l’application</sub><br><a href="https://github.com/MrMybal/CyTools_Storyboard/releases/latest"><strong>0.2.8</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
       <p><a href="https://github.com/MrMybal/CyTools_Storyboard/releases/latest"><strong>Télécharger</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
     </td>
   </tr>
@@ -31,7 +31,7 @@ Si une ancienne installation occupe le dossier voulu ou si vous souhaitez dépla
 
 Organisez les cases dans le temps, préparez la caméra et mettez en scène en 3D. Retrouvez références et dialogues dans les images, animatiques et workflows compatibles. Pour les réalisateurs, les storyboarders et les créateurs qui préparent un film ou une séquence générée.
 
-> **EXPÉRIMENTAL · 0.2.7**
+> **EXPÉRIMENTAL · 0.2.8**
 >
 > Version Windows publiée pour évaluation ; certains parcours des moteurs restent à valider. Consultez les [notes de version et limites connues](VERSION.fr.md).
 
@@ -80,7 +80,7 @@ Importez des références ou préparez les images avec un workflow Qwen-Image co
 
 Les releases proposent des versions **Windows x64** et **Linux x64**. Chaque ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
 
-1. [Téléchargez CyTools Storyboard 0.2.7](https://github.com/MrMybal/CyTools_Storyboard/releases/download/v0.2.7/CyTools_Storyboard-0.2.7-win-x64-portable.zip).
+1. [Téléchargez CyTools Storyboard 0.2.8](https://github.com/MrMybal/CyTools_Storyboard/releases/download/v0.2.8/CyTools_Storyboard-0.2.8-win-x64-portable.zip).
 2. Extrayez le ZIP complet dans un dossier accessible en écriture. Gardez `app/` et `runtime/` à côté du lanceur.
 3. Lancez **CyTools_Storyboard.exe**. Utilisez l’espace d’installation/modèles pour les composants nécessaires ; consultez leurs licences et conditions d’accès avant le téléchargement.
 
@@ -104,7 +104,7 @@ Utilisez Python **3.11** pour l’environnement de base depuis les sources. Git 
 git clone https://github.com/MrMybal/CyTools_Storyboard.git
 cd CyTools_Storyboard
 py -3.11 -m venv runtime\python
-runtime\python\Scripts\python.exe -m pip install "app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl"
+runtime\python\Scripts\python.exe -m pip install "app/packages/cytools_core-0.15.1-py3-none-win_amd64.whl"
 runtime\python\Scripts\python.exe -m pip install --find-links app/packages -r app\requirements.txt
 powershell -File app\build_launcher.ps1
 .\CyTools_Storyboard.exe
@@ -124,7 +124,7 @@ Les dépendances de base exactes sont dans [app/requirements.txt](app/requiremen
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyToolsCore 0.14.2](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
+| [CyToolsCore 0.15.1](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
 | [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | CLI, JSONL, HTTP et MCP natifs. |
 | [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](LICENCES/CyUI-MIT.txt) | Modules Python d’interface sélectionnés et inclus. |
 | [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) | Lecteur local inclus ; Node/npm servent uniquement à la rédaction/génération. |
@@ -188,7 +188,7 @@ Installez le paquet Windows complet pour remplacer le runtime natif ; les mises 
 de l’application seule refusent l’ancien ABI. Pour une mise à niveau locale des sources :
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.15.1-py3-none-win_amd64.whl
 ```
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées
@@ -196,7 +196,7 @@ originales, modèles installés, conversations et documents de projet persistant
 
 ## Modèles partagés avec CyModelHub
 
-Avec CyToolsCore 0.14.2, l’application enregistre ses modèles locaux dans le catalogue
+Avec CyToolsCore 0.15.1, l’application enregistre ses modèles locaux dans le catalogue
 CyModelHub en arrière-plan à l’ouverture. Elle réutilise les chemins partagés des modèles
 compatibles qu’elle peut vérifier. L’onglet Options affiche le statut et permet de relancer
 la synchronisation. Le service CyModelHub s’installe séparément.
@@ -204,3 +204,7 @@ la synchronisation. Le service CyModelHub s’installe séparément.
 [Moteurs locaux et distants CyEIP](app/Docs/EnginePeer.fr.md).
 
 [Premiers pas dans le manuel hors ligne](app/Documentation/Documentation.html#/fr/overview/getting-started). Dans l’application, appuyez sur **F1** pour ouvrir l’aide locale.
+
+## Découverte MCP
+
+Code Mode et l’index documentaire à la demande sont actifs avec CyToolsCore 0.15.1. Utiliser `cy_tools_search` avec `view: "documentation"`, `cy_resources_read` pour le guide IA et `cy_tools_execute` pour enchaîner des opérations. Le catalogue historique est accessible avec `--mcp-catalog direct`.

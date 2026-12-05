@@ -1,5 +1,9 @@
 # CyTools Storyboard — notes de version
 
+## 0.2.8
+
+Code Mode et documentation à la demande via MCP. [GitHub Releases](https://github.com/MrMybal/CyTools_Storyboard/releases/latest).
+
 ## 0.2.6
 
 Enregistre les modèles locaux dans CyModelHub au démarrage et réutilise les chemins partagés vérifiés.
